@@ -189,6 +189,22 @@ ul.dw{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:
 ul.dw li{border-radius:10px;padding:5px 10px;font-size:.82rem;font-weight:700}
 #drugOut{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px}
 
+/* ЭЛН по уходу */
+.eln .ec{margin-bottom:12px}
+.ec h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ec h3 i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font-family:var(--f-mono);font-size:.8rem}
+.ec ul{margin:0;padding-left:18px}
+.ec li{margin:5px 0;font-size:.93rem}
+.eln code{font-family:var(--f-mono);font-weight:700;font-size:.82rem;background:var(--chip);color:var(--brand);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.erows>div{position:relative;padding:9px 54px 9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.erows>div:last-child{border-bottom:0}
+.erows span{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.erows code{position:absolute;right:0;top:9px;font-size:.9rem}
+.ebad{margin-top:10px;border-radius:14px;padding:10px 14px;background:var(--bad-bg);color:var(--bad-ink)}
+.ebad ul{margin-top:4px}
+.enote{margin-top:10px;border-radius:12px;padding:9px 12px;background:var(--warn-bg);color:var(--warn-ink);font-size:.86rem}
+.epdf{display:inline-block;margin:0 0 12px;text-decoration:none}
+
 footer{padding:8px 0 40px;color:var(--muted);font-size:.8rem}
 footer .refs{margin-top:10px}
 footer li{margin:4px 0}
@@ -227,7 +243,7 @@ footer li{margin:4px 0}
 <main>
 <section id="home" class="screen">
   <div class="wrap">
-    <div class="tiles"><a class="tile" href="#doses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4l3 5v9H6v-9l3-5z M6 13h12"/></svg><b>Дозы</b><small id="tile-doses">препараты по весу</small></a><a class="tile" href="#grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4 M4 20h16 M6 16c4-2 7-6 13-9"/></svg><b>Развитие и ИМТ</b><small id="tile-grow">z-score ВОЗ, БЭН, ожирение</small></a><a class="tile" href="#bp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><b>Давление</b><small id="tile-bp">перцентили АД</small></a><a class="tile" href="#gfr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><b>СКФ</b><small id="tile-gfr">формула Шварца</small></a><a class="tile" href="#fluid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><b>Жидкость</b><small id="tile-fluid">Холлидей–Сегар, CDS, ОРС</small></a><a class="tile" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6 M10 3v3l-2 3v11h8V9l-2-3V3 M8 13h8"/></svg><b>Питание до года</b><small id="tile-feed">суточный объём смеси</small></a><a class="tile" href="#scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01"/></svg><b>Шкалы</b><small id="tile-scores">МакАйзек, Уэстли</small></a></div>
+    <div class="tiles"><a class="tile" href="#doses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4l3 5v9H6v-9l3-5z M6 13h12"/></svg><b>Дозы</b><small id="tile-doses">препараты по весу</small></a><a class="tile" href="#grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4 M4 20h16 M6 16c4-2 7-6 13-9"/></svg><b>Развитие и ИМТ</b><small id="tile-grow">z-score ВОЗ, БЭН, ожирение</small></a><a class="tile" href="#bp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><b>Давление</b><small id="tile-bp">перцентили АД</small></a><a class="tile" href="#gfr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><b>СКФ</b><small id="tile-gfr">формула Шварца</small></a><a class="tile" href="#fluid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><b>Жидкость</b><small id="tile-fluid">Холлидей–Сегар, CDS, ОРС</small></a><a class="tile" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6 M10 3v3l-2 3v11h8V9l-2-3V3 M8 13h8"/></svg><b>Питание до года</b><small id="tile-feed">суточный объём смеси</small></a><a class="tile" href="#scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01"/></svg><b>Шкалы</b><small id="tile-scores">МакАйзек, Уэстли</small></a><a class="tile" href="#eln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5"/></svg><b>ЭЛН по уходу</b><small>шпаргалка по 1089н</small></a></div>
     <p class="disc">Инструмент помогает считать, но не заменяет клиническое решение. Данные пациента не отправляются и не сохраняются — после закрытия страницы они стираются.</p>
     <a class="about-link" href="#about">Источники и как считается</a>
   </div>
@@ -379,6 +395,126 @@ footer li{margin:4px 0}
     </div>
   </div>
 </section>
+<section id="eln" class="screen" hidden>
+  <div class="wrap">
+    <a class="btn epdf" href="eln-1089n.pdf" download>Скачать PDF для печати</a>
+<div class="eln">
+  <div class="sec-head">
+    <span class="eyebrow">Шпаргалка для приёма</span>
+    <h2>ЭЛН по уходу за ребёнком</h2>
+    <p>По Приказу Минздрава России от 23.11.2021 № 1089н в редакции от 31.03.2026 № 222н (действует до 01.03.2029). В скобках — пункты Порядка.</p>
+  </div>
+
+  <div class="card ec">
+    <h3><i>1</i>Кому и по каким документам</h3>
+    <ul>
+      <li>Тому, кто <b>фактически ухаживает</b>: член семьи, иной родственник, опекун, попечитель (п. 43). Коды родства: <code>38</code> мать/мачеха, <code>39</code> отец/отчим, <code>40</code> опекун, <code>41</code> попечитель, <code>42</code> иной родственник.</li>
+      <li>Для ЭЛН — <b>паспорт и СНИЛС</b> ухаживающего (п. 5). Доказательство родства для ЭЛН не требуется. Для осмотра ребёнка до 15 лет без родителя нужна доверенность (ст. 20 323-ФЗ).</li>
+      <li>Работает у нескольких работодателей — всегда <b>один ЭЛН</b> (п. 8(1)).</li>
+      <li><b>Договор ГПХ</b> (не самозанятый) — открываем (п. 1).</li>
+      <li><b>Самозанятые (НПД)</b>, вступившие в добровольное страхование (456-ФЗ, по 31.12.2028) — открываем; справку об уплате взносов не требуем, это проверяет СФР (п. 1).</li>
+      <li><b>Иностранцы</b> по трудовому договору или ГПХ: с ВНЖ, РВП и временно пребывающим — открываем. <b>Не открываем</b> временно пребывающим высококвалифицированным специалистам (ВКС) и работающим по ст. 13.5 115-ФЗ (п. 1).</li>
+    </ul>
+    <div class="ebad"><b>ЭЛН не положен</b>
+      <ul>
+        <li>Не работает (например, студентка очной формы) — ЭЛН не формируется; по просьбе — выписка из медкарты о факте обращения (п. 33).</li>
+        <li>Уволилась менее 30 дней назад: правило 30 дней — только для <b>своей</b> болезни или травмы, не для ухода (п. 1; ч. 2 ст. 5 255-ФЗ).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card ec">
+    <h3><i>2</i>Возраст ребёнка, условия лечения, код</h3>
+    <div class="erows">
+      <div><b>До 15 лет</b><span>Амбулаторно — весь период лечения. Стационар, дневной стационар — весь период совместного пребывания.</span><code>09</code></div>
+      <div><b>До 7 лет, болезнь из перечня № 84н</b> (например, пневмония J12–J18)<span>Как выше; оплачиваемый лимит — 90 дней в году вместо 60.</span><code>12</code></div>
+      <div><b>15–18 лет</b><span>Амбулаторно — <b>не более 7 календарных дней</b> на случай. Стационар — <b>не формируется</b> (пп. 44, 49).</span><code>09</code></div>
+      <div><b>Ребёнок-инвалид до 18 лет</b><span>Амбулаторно и стационар — весь период.</span><code>13</code></div>
+      <div><b>Поствакцинальное осложнение, онкология до 18 лет</b><span>Амбулаторно и стационар — весь период. Код — только с согласия.</span><code>14</code></div>
+      <div><b>ВИЧ-инфекция до 18 лет</b><span>Стационар — весь период совместного пребывания. Код — только с согласия.</span><code>15</code></div>
+      <div><b>Карантин в детском саду, строго до 7 лет</b><span>По постановлению санврача — на весь период карантина (п. 53). 7 лет и старше — не открываем.</span><code>03</code></div>
+    </div>
+    <p class="enote">Лимиты оплаты (ч. 5 ст. 6 255-ФЗ): до 7 лет — 60 дней в году (90 по перечню № 84н), 7–15 лет — 15 дней на случай и 45 в году, ребёнок-инвалид — 120 в году. Врач дни не считает и в ЭЛН не отказывает: лимит считается <b>на каждого члена семьи отдельно</b>, оплату определяет СФР.</p>
+  </div>
+
+  <div class="card ec">
+    <h3><i>3</i>Сроки и врачебная комиссия</h3>
+    <ul>
+      <li>Единолично: врач — <b>до 15 дней</b>, фельдшер — до 10 дней (п. 20). Дольше — через ВК не реже раза в 15 дней (пп. 21–22).</li>
+      <li>Пришёл после окончания смены — по желанию со <b>следующего дня</b> (п. 12).</li>
+      <li>За прошедшие дни (в том числе по сигнальному листу скорой) — <b>только через ВК</b> (п. 10).</li>
+      <li>Документы из-за границы меняются на ЭЛН через ВК: легализация и нотариальный перевод (п. 17). Если родитель в те дни был в отпуске — ЭЛН не положен.</li>
+    </ul>
+  </div>
+
+  <div class="card ec">
+    <h3><i>4</i>Несколько детей, смена ухаживающего</h3>
+    <ul>
+      <li>Заболели одновременно — <b>один ЭЛН</b> (п. 47).</li>
+      <li>Второй заболел во время болезни первого — <b>продлеваем тот же ЭЛН</b> до выздоровления всех, совпавшие дни не дублируются; на каждого ребёнка свой период ухода (пп. 48, 68).</li>
+      <li>Уход попеременно (мама, затем папа или бабушка) — первому ЭЛН закрываем, следующему открываем свой, даты без нахлёста (п. 45). Срок для ВК — в пределах пп. 20–21.</li>
+    </ul>
+    <p class="enote">Оформлять ЭЛН второму ухаживающему как первичный или как продолжение — источники расходятся. Уточнить у председателя ВК или по регламенту ЕМИАС.</p>
+  </div>
+
+  <div class="card ec">
+    <h3><i>5</i>Отпуска</h3>
+    <ul>
+      <li>Ежегодный отпуск, отпуск за свой счёт — на эти дни ЭЛН по уходу не формируется и отпуск <b>не продлевает</b>. Ребёнок болен к выходу на работу — ЭЛН <b>со дня выхода</b> (пп. 49–50).</li>
+      <li>Отпуск по уходу до 3 лет и не работает — ЭЛН ей не положен (п. 49).</li>
+      <li>В отпуске до 3 лет, но работает <b>у другого страхователя</b> — ЭЛН формируется (пп. 30, 49 в ред. № 222н).</li>
+      <li>Мама в отпуске до 3 лет с младшим, заболел <b>другой</b> ребёнок — ЭЛН папе или другому родственнику положен (п. 51).</li>
+      <li>Заболел <b>тот же</b> малыш, мама здорова и в отпуске до 3 лет — папе ЭЛН не положен. Исключение: мама сама болеет, госпитализирована или прервала отпуск (позиция СФР).</li>
+      <li>Мама в отпуске по беременности и родам и не может ухаживать — ЭЛН другому члену семьи (п. 51).</li>
+    </ul>
+  </div>
+
+  <div class="card ec">
+    <h3><i>6</i>Стационар и поликлиника</h3>
+    <ul>
+      <li>Амбулаторно и дневной (круглосуточный) стационар в одном ЭЛН по уходу — периоды указываются <b>отдельно по каждому условию</b>; поле «Находился в стационаре» <b>не заполняется</b> (п. 68).</li>
+      <li>После выписки пришёл в поликлинику уже здоровым — новый ЭЛН не открываем, закрываем открытый ЭЛН стационара: «Приступить к работе» (пп. 13, 15).</li>
+      <li>Ещё болеет — в ЭЛН стационара в поле «Иное» код <code>31</code>, открываем продолжение (пп. 13, 72–73).</li>
+    </ul>
+  </div>
+
+  <div class="card ec">
+    <h3><i>7</i>Нарушения, неявка, ошибки</h3>
+    <div class="erows">
+      <div><b>Несоблюдение режима</b>, в том числе отказ от показанной госпитализации<code>23</code></div>
+      <div><b>Несвоевременная явка</b> на приём<code>24</code></div>
+      <div><b>Выход на работу без выписки</b><code>25</code></div>
+    </div>
+    <p class="enote">С даты нарушения пособие считают из МРОТ, если причину не признают уважительной (ст. 8 255-ФЗ).</p>
+    <ul>
+      <li><b>Не пришёл, а потом пришёл — ребёнок ещё болен:</b> ЭЛН не закрываем; код <code>24</code> и дата неявки; дни неявки (не более 7) включаются одной строкой и продление — <b>по решению ВК</b> (п. 71).</li>
+      <li><b>Пришёл — ребёнок уже здоров:</b> код <code>24</code> и дата неявки; в поле «Иное» код <code>36</code> и дата признания трудоспособным; ВК не нужна (п. 72).</li>
+      <li><b>Ошибка в закрытом ЭЛН до выплаты пособия:</b> дубликат по решению ВК, старый аннулируется, весь период — одной строкой (пп. 67, 71).</li>
+      <li><b>Ошибка после выплаты:</b> сначала СФР понижает статус ЭЛН по заявлению работодателя, затем дубликат через ВК (практика СФР).</li>
+    </ul>
+  </div>
+
+  <div class="card ec">
+    <h3><i>8</i>Диагноз и медицинская тайна</h3>
+    <ul>
+      <li>Код МКБ работодателю <b>не передаётся</b> (п. 74), его видит только СФР.</li>
+      <li>МКБ не указывается совсем при помощи по профилям «онкология», «детская онкология», «дерматовенерология», «психиатрия-наркология», при ВИЧ-инфекции, психических расстройствах и туберкулёзе (пп. 48, 68).</li>
+      <li>Профильная организация по согласию может указать нейтральную должность («лечащий врач») и сокращённое название (п. 67).</li>
+    </ul>
+  </div>
+
+  <details class="src"><summary>Источники</summary><div><ul>
+    <li>Приказ Минздрава России от 23.11.2021 № 1089н в ред. от 31.03.2026 № 222н (КонсультантПлюс, проверено 02.12.2026).</li>
+    <li>Приказ Минздрава России от 31.03.2026 № 222н (зарег. Минюстом 15.04.2026 № 86048).</li>
+    <li>Федеральный закон от 29.12.2006 № 255-ФЗ (ст. 5, 6, 8).</li>
+    <li>Федеральный закон от 15.12.2025 № 456-ФЗ (эксперимент для самозанятых).</li>
+    <li>Приказ Минздравсоцразвития России от 20.02.2008 № 84н (перечень заболеваний детей до 7 лет).</li>
+    <li>Федеральный закон от 21.11.2011 № 323-ФЗ (ст. 20).</li>
+  </ul></div></details>
+</div>
+
+  </div>
+</section>
 <section id="about" class="screen" hidden>
   <div class="wrap">
     <div class="card"><h3>Источники</h3>
@@ -425,7 +561,7 @@ footer li{margin:4px 0}
   </section>
 
 <footer>
-  <div class="wrap"><p>Калькуляторы педиатра · врач-педиатр Корчагина Ю.А. · версия от 16.11.2026</p></div>
+  <div class="wrap"><p>Калькуляторы педиатра · врач-педиатр Корчагина Ю.А. · версия от 02.12.2026</p></div>
 </footer>
 
 <script>
@@ -692,7 +828,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   }
   var LST=[];
   function all(){renderAge();ptSummary();var G=growth();tiles(G);renderGrowth(G);renderBen(G);renderBP();renderGFR();renderFluid();renderFeed();scores();LST.forEach(function(f){f()})}
-  var TITLES={home:"Калькуляторы педиатра",pt:"Пациент",doses:"Дозы препаратов",grow:"Развитие и ИМТ",bp:"Артериальное давление",gfr:"СКФ по Шварцу",fluid:"Жидкость и регидратация",feed:"Питание до года",scores:"Шкалы",about:"Источники"};
+  var TITLES={home:"Калькуляторы педиатра",pt:"Пациент",doses:"Дозы препаратов",grow:"Развитие и ИМТ",bp:"Артериальное давление",gfr:"СКФ по Шварцу",fluid:"Жидкость и регидратация",feed:"Питание до года",scores:"Шкалы",eln:"ЭЛН по уходу",about:"Источники"};
   var cur="home",prev="home";
   function route(){
     var h=(location.hash||"#home").slice(1),scr=h.split("/")[0];if(!TITLES[scr])scr="home";
@@ -700,7 +836,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     cur=scr;
     [].forEach.call(document.querySelectorAll(".screen"),function(x){x.hidden=x.id!==scr});
     $("barTitle").textContent=TITLES[scr];$("back").hidden=scr==="home";$("back").setAttribute("href",h.indexOf("/")>0?"#"+scr:"#home");
-    $("ptChip").hidden=scr==="pt"||scr==="about";
+    $("ptChip").hidden=scr==="pt"||scr==="about"||scr==="eln";
     LST.forEach(function(f){f()});
   }
   window.addEventListener("hashchange",route);

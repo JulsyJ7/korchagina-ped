@@ -1,5 +1,5 @@
 /* Офлайн-кэш главной страницы. Версия меняется при каждом обновлении index.html. */
-const VERSION = "home-386822f7cb";
+const VERSION = "home-596a3c3573";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-steth-192.png", "./icon-steth-512.png", "./apple-touch-icon-steth.png", "./favicon-steth-32.png", "./photo.jpg", "./pattern-light.webp", "./pattern-dark.webp", "./thumb-malysh.webp", "./thumb-prikorm.webp", "./thumb-lihoradka.webp", "./thumb-rvota.webp", "./thumb-aptechka.webp", "./font-lora-cyrillic-700.woff2", "./font-lora-latin-700.woff2", "./font-manrope-cyrillic-400.woff2", "./font-manrope-cyrillic-700.woff2", "./font-manrope-cyrillic-800.woff2", "./font-manrope-latin-400.woff2", "./font-manrope-latin-700.woff2", "./font-manrope-latin-800.woff2"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

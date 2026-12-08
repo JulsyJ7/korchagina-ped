@@ -107,7 +107,7 @@ h3.sub{margin:18px 2px 8px;font-size:1rem}
 .f input[type="date"]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;padding:8px 8px;font-size:.92rem;line-height:1.2}
 .f input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f input[type="date"]::-webkit-calendar-picker-indicator{margin-left:2px;padding:0;width:16px;opacity:.7}
-#pt .grid{gap:10px 10px}
+.pblock{margin-bottom:12px}.pblock .grid{gap:10px 10px}.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.phead .btn{min-height:40px}.pblock.pin{margin:0}.pblock.pin .phead b{font-size:.86rem}.pblock .age:empty{display:none}
 .unit{position:relative}
 .unit input{padding-right:52px}
 .unit span{position:absolute;right:12px;top:50%;translate:0 -50%;color:var(--muted);font-size:.85rem;pointer-events:none}
@@ -246,7 +246,7 @@ footer li{margin:4px 0}
 #mseSheet h2{font-size:1.15rem}#mseSheet h3{font-size:1rem;margin:14px 0 6px}#mseSheet h4{font-size:.9rem;margin:10px 0 4px;color:var(--muted)}
 #mseSheet ol,#mseSheet ul{padding-left:20px;display:flex;flex-direction:column;gap:4px}#mseSheet small{display:block;color:var(--muted);font-size:.8rem}
 #mseSheet em{font-style:normal;font-weight:700}.ms-sub,.ms-src{color:var(--muted);font-size:.82rem;margin-top:4px}.ms-src{margin-top:14px}
-@media print{body.pmse .bar,body.pmse #ptChip,body.pmse #install,body.pmse footer,body.pmse .sitebar,body.pmse .homefab,body.pmse .screen>.wrap>*:not(#mseSheetBox),body.pmse .mbtns,body.pmse #mseSheetBox>.mini{display:none!important}
+@media print{body.pmse .bar,body.pmse #install,body.pmse footer,body.pmse .sitebar,body.pmse .homefab,body.pmse .screen>.wrap>*:not(#mseSheetBox),body.pmse .mbtns,body.pmse #mseSheetBox>.mini{display:none!important}
 body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{border:0;margin:0;padding:0;font-size:11pt;color:#000}body.pmse #mseSheet small,body.pmse .ms-sub,body.pmse .ms-src{color:#333}}
 </style>
 
@@ -270,7 +270,6 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
     <a class="back" id="back" href="#home" aria-label="Назад" hidden>‹</a>
     <div class="bar-t"><span class="by">врач-педиатр Корчагина Ю.А.</span><b id="barTitle">Калькуляторы педиатра</b></div>
   </div>
-  <div class="wrap"><a class="ptchip" id="ptChip" href="#pt"><span id="ptSum">Пациент не указан — заполнить</span><i aria-hidden="true">✎</i></a></div>
 </header>
 
 <main>
@@ -281,27 +280,9 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
     <a class="about-link" href="#about">Источники и как считается</a>
   </div>
 </section>
-<section id="pt" class="screen" hidden>
-  <div class="wrap">
-    <div class="card">
-      <div class="grid">
-        <div class="f full"><span class="lab">Пол</span><div class="seg" id="sex"><button type="button" data-v="1" aria-pressed="false">Мальчик</button><button type="button" data-v="2" aria-pressed="false">Девочка</button></div></div>
-        <div class="f"><label for="dob">Дата рождения</label><input type="date" id="dob"></div>
-        <div class="f"><label for="dov">Дата осмотра</label><input type="date" id="dov"></div>
-        <div class="f"><label for="wt">Вес</label><div class="unit"><input id="wt" type="number" inputmode="decimal" step="0.01" min="0.5" max="200"><span>кг</span></div></div>
-        <div class="f"><label for="ht">Длина / рост</label><div class="unit"><input id="ht" type="number" inputmode="decimal" step="0.1" min="30" max="220"><span>см</span></div><small>До 2 лет — лёжа, с 2 лет — стоя</small></div>
-        <div class="f"><label for="hc">Окружность головы</label><div class="unit"><input id="hc" type="number" inputmode="decimal" step="0.1" min="25" max="65"><span>см</span></div></div>
-        <div class="f"><label for="muac">Окружность плеча</label><div class="unit"><input id="muac" type="number" inputmode="decimal" step="0.1" min="5" max="45"><span>см</span></div><small>Необязательно</small></div>
-        <div class="f"><label for="ga">Срок гестации при рождении</label><div class="unit"><input id="ga" type="number" inputmode="numeric" step="1" min="22" max="42" placeholder="40"><span>нед</span></div><small>Для недоношенных</small></div>
-        <div class="f" id="corrWrap" hidden><span class="lab">Скорректированный возраст</span><label class="chk" style="border:0;padding:6px 0"><input type="checkbox" id="useCorr" checked> учитывать для оценки развития</label></div>
-      </div>
-      <div class="age" id="ageOut">Укажите пол и дату рождения.</div>
-      <div class="row" style="margin-top:12px"><button type="button" class="btn pri" id="ptDone">Готово</button><button type="button" class="btn" id="reset">Новый пациент</button></div>
-    </div>
-  </div>
-</section>
 <section id="doses" class="screen" hidden>
   <div class="wrap">
+<div class="card pblock" id="doses-pt" data-ctx="doses" hidden><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="doses">Очистить</button></div><div class="grid"><div class="f"><label for="doses-dob">Дата рождения</label><input type="date" id="doses-dob"></div><div class="f"><label for="doses-wt">Вес</label><div class="unit"><input id="doses-wt" type="number" inputmode="decimal" step="0.01" min="0.5" max="200"><span>кг</span></div></div><div class="f" id="doses-gaWrap"><label for="doses-ga">Срок гестации при рождении</label><div class="unit"><input id="doses-ga" type="number" inputmode="numeric" step="1" min="22" max="42" placeholder="40"><span>нед</span></div><small>Для недоношенных</small></div></div><div class="age" id="doses-age"></div></div>
     <div id="drugPick"></div>
     <div id="drugOut" hidden></div>
   </div>
@@ -309,6 +290,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
 <section id="grow" class="screen" hidden>
   <div class="wrap">
     <p class="lead">До 5 лет — стандарты роста ВОЗ 2006, с 5 до 19 лет — референсы ВОЗ 2007.</p>
+<div class="card pblock" id="grow-pt" data-ctx="grow"><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="grow">Очистить</button></div><div class="grid"><div class="f full"><span class="lab">Пол</span><div class="seg psex" id="grow-sex"><button type="button" data-v="1" aria-pressed="false">Мальчик</button><button type="button" data-v="2" aria-pressed="false">Девочка</button></div></div><div class="f"><label for="grow-dob">Дата рождения</label><input type="date" id="grow-dob"></div><div class="f"><label for="grow-dov">Дата осмотра</label><input type="date" id="grow-dov" class="pdov"></div><div class="f"><label for="grow-wt">Вес</label><div class="unit"><input id="grow-wt" type="number" inputmode="decimal" step="0.01" min="0.5" max="200"><span>кг</span></div></div><div class="f"><label for="grow-ht">Длина / рост</label><div class="unit"><input id="grow-ht" type="number" inputmode="decimal" step="0.1" min="30" max="220"><span>см</span></div><small>До 2 лет — лёжа, с 2 лет — стоя</small></div><div class="f"><label for="grow-hc">Окружность головы</label><div class="unit"><input id="grow-hc" type="number" inputmode="decimal" step="0.1" min="25" max="65"><span>см</span></div></div><div class="f"><label for="grow-muac">Окружность плеча</label><div class="unit"><input id="grow-muac" type="number" inputmode="decimal" step="0.1" min="5" max="45"><span>см</span></div><small>Необязательно</small></div><div class="f" id="grow-gaWrap"><label for="grow-ga">Срок гестации при рождении</label><div class="unit"><input id="grow-ga" type="number" inputmode="numeric" step="1" min="22" max="42" placeholder="40"><span>нед</span></div><small>Для недоношенных</small></div><div class="f" id="grow-corrWrap" hidden><span class="lab">Скорректированный возраст</span><label class="chk" style="border:0;padding:6px 0"><input type="checkbox" id="grow-useCorr" checked> учитывать для оценки развития</label></div></div><div class="age" id="grow-age"></div></div>
     <div class="card">
       <div id="growOut" class="empty">Укажите пол, дату рождения, вес и рост.</div>
       <details class="src"><summary>Как считается</summary><div>
@@ -335,6 +317,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
 </section>
 <section id="bp" class="screen" hidden>
   <div class="wrap">
+<div class="card pblock" id="bp-pt" data-ctx="bp"><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="bp">Очистить</button></div><div class="grid"><div class="f full"><span class="lab">Пол</span><div class="seg psex" id="bp-sex"><button type="button" data-v="1" aria-pressed="false">Мальчик</button><button type="button" data-v="2" aria-pressed="false">Девочка</button></div></div><div class="f"><label for="bp-dob">Дата рождения</label><input type="date" id="bp-dob"></div><div class="f"><label for="bp-ht">Длина / рост</label><div class="unit"><input id="bp-ht" type="number" inputmode="decimal" step="0.1" min="30" max="220"><span>см</span></div><small>До 2 лет — лёжа, с 2 лет — стоя</small></div></div><div class="age" id="bp-age"></div></div>
     <div class="card calc">
       <div class="f"><span class="lab">Таблицы и классификация</span><div class="seg" id="bpStd"><button type="button" data-v="ru" aria-pressed="true">КР РФ 2016</button><button type="button" data-v="aap" aria-pressed="false">AAP 2017</button></div></div>
       <div class="grid">
@@ -355,12 +338,13 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
 <section id="gfr" class="screen" hidden>
   <div class="wrap">
     <p class="lead">«Прикроватная» формула для детей 1–18 лет; креатинин — ферментативным методом.</p>
+<div class="card pblock" id="gfr-pt" data-ctx="gfr"><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="gfr">Очистить</button></div><div class="grid"><div class="f"><label for="gfr-dob">Дата рождения</label><input type="date" id="gfr-dob"></div><div class="f"><label for="gfr-ht">Длина / рост</label><div class="unit"><input id="gfr-ht" type="number" inputmode="decimal" step="0.1" min="30" max="220"><span>см</span></div><small>До 2 лет — лёжа, с 2 лет — стоя</small></div></div><div class="age" id="gfr-age"></div></div>
     <div class="card calc">
       <div class="grid">
         <div class="f"><label for="cr">Креатинин крови</label><input id="cr" type="number" inputmode="decimal" step="0.01" min="0.05" max="2000"></div>
         <div class="f"><span class="lab">Единицы</span><div class="seg" id="crU"><button type="button" data-v="umol" aria-pressed="true">мкмоль/л</button><button type="button" data-v="mg" aria-pressed="false">мг/дл</button></div></div>
       </div>
-      <div id="gfrOut" class="empty">Нужны рост (в карточке пациента) и креатинин.</div>
+      <div id="gfrOut" class="empty">Нужны рост и креатинин.</div>
       <details class="src"><summary>Формула и категории</summary><div>
         <ul>
           <li>СКФ (мл/мин/1,73 м²) = 0,413 × рост (см) / креатинин (мг/дл) = 36,5 × рост (см) / креатинин (мкмоль/л).</li>
@@ -372,6 +356,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
 </section>
 <section id="fluid" class="screen" hidden>
   <div class="wrap">
+<div class="card pblock" id="fluid-pt" data-ctx="fluid"><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="fluid">Очистить</button></div><div class="grid"><div class="f"><label for="fluid-dob">Дата рождения</label><input type="date" id="fluid-dob"></div><div class="f"><label for="fluid-wt">Вес</label><div class="unit"><input id="fluid-wt" type="number" inputmode="decimal" step="0.01" min="0.5" max="200"><span>кг</span></div></div></div><div class="age" id="fluid-age"></div></div>
     <div class="seg" id="flTab" style="margin-bottom:10px"><button type="button" data-v="hs" aria-pressed="true">Объём в сутки</button><button type="button" data-v="cds" aria-pressed="false">CDS</button><button type="button" data-v="ors" aria-pressed="false">Регидратация</button></div>
     <div class="card calc">
       <div id="flHs"><h3>Поддерживающий объём (Холлидей–Сегар)</h3>
@@ -395,6 +380,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
 <section id="feed" class="screen" hidden>
   <div class="wrap">
     <p class="lead">Калорийный метод на фактическую массу тела (Национальная программа, 2019).</p>
+<div class="card pblock" id="feed-pt" data-ctx="feed"><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="feed">Очистить</button></div><div class="grid"><div class="f"><label for="feed-dob">Дата рождения</label><input type="date" id="feed-dob"></div><div class="f"><label for="feed-wt">Вес</label><div class="unit"><input id="feed-wt" type="number" inputmode="decimal" step="0.01" min="0.5" max="200"><span>кг</span></div></div></div><div class="age" id="feed-age"></div></div>
     <div class="card calc">
       <div class="grid">
         <div class="f"><label for="kcal">Калорийность смеси</label><div class="unit"><input id="kcal" type="number" inputmode="decimal" step="1" min="40" max="110" value="67"><span>ккал/100 мл</span></div><small>Указана на банке</small></div>
@@ -570,6 +556,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
       <div id="mseRes"></div>
       <div class="mrow"><span class="lab">Направление</span><div class="seg" role="group"><button type="button" data-mk="rep" data-v="0" aria-pressed="true">первичное</button><button type="button" data-mk="rep" data-v="1" aria-pressed="false">повторное</button></div></div>
       <div class="mrow"><span class="lab">Посещает сад или школу</span><div class="seg" role="group"><button type="button" data-mk="att" data-v="1" aria-pressed="false">да</button><button type="button" data-mk="att" data-v="0" aria-pressed="false">нет</button></div></div>
+<div class="pblock pin" id="mse-pt" data-ctx="mse" hidden><div class="phead"><b>Пациент</b><button type="button" class="btn pclr" data-ctx="mse">Очистить</button></div><div class="grid"><div class="f"><label for="mse-dob">Дата рождения</label><input type="date" id="mse-dob"></div></div><div class="age" id="mse-age"></div></div>
       <div class="f"><label for="mseDate">Плановая дата подачи на МСЭ <small>(необязательно)</small></label><input id="mseDate" type="date"></div>
       <div class="mbtns"><button type="button" class="btn pri" id="mseBuild">Составить план</button><button type="button" class="btn mreset">Новый пациент</button></div>
     </div>
@@ -639,12 +626,17 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
 (function(){
   "use strict";
   var $=function(id){return document.getElementById(id)};
-  var VD=window.VD, P={sex:null};
+  var VD=window.VD,SEX={},CTX=null;
+  /* данные пациента вводятся в каждом калькуляторе отдельно: поле «wt» в «Дозах» — #doses-wt */
+  var PF=["dob","dov","wt","ht","hc","muac","ga","useCorr"];
+  function fid(id){return CTX&&PF.indexOf(id)>=0?CTX+"-"+id:id}
+  function inCtx(c,f){var o=CTX;CTX=c;try{return f()}finally{CTX=o}}
+  var P={get sex(){return CTX?SEX[CTX]||null:null}};
   var KEY="vrach-calc-v1", pref={bpStd:"ru",crU:"umol"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");for(var k in s)pref[k]=s[k]}catch(e){}
   function savePref(){try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}}
 
-  function num(id){var v=$(id).value.replace(",",".");var n=parseFloat(v);return isFinite(n)?n:null}
+  function num(id){var e=$(fid(id));if(!e)return null;var v=e.value.replace(",",".");var n=parseFloat(v);return isFinite(n)?n:null}
   function f1(x,d){if(x==null||!isFinite(x))return "—";return x.toFixed(d==null?1:d).replace(".",",").replace("-","−")}
   function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function pDate(s){if(!s)return null;var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
@@ -673,12 +665,12 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
 
   /* ---------- возраст ---------- */
   function ageInfo(){
-    var dob=pDate($("dob").value),dov=pDate($("dov").value)||new Date();
+    var de=$(fid("dob")),ve=$(fid("dov")),dob=de&&pDate(de.value),dov=(ve&&pDate(ve.value))||new Date();
     if(!dob||dov<dob)return null;
     var days=Math.round((dov-dob)/864e5);
     var ga=num("ga"),corr=0;
     if(ga&&ga<37){corr=Math.round((40-ga)*7)}
-    var useCorr=corr>0&&days<731&&$("useCorr").checked;
+    var uc=$(fid("useCorr")),useCorr=corr>0&&days<731&&!!uc&&uc.checked;
     var gdays=useCorr?Math.max(0,days-corr):days;
     return {days:days,gdays:gdays,corr:corr,useCorr:useCorr,dob:dob,dov:dov,months:days/30.4375,gmonths:gdays/30.4375,years:days/365.25};
   }
@@ -821,7 +813,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   /* ---------- СКФ ---------- */
   function renderGFR(){
     var o=$("gfrOut"),h=num("ht"),cr=num("cr"),a=ageInfo();
-    if(h==null||cr==null||cr<=0){o.className="empty";o.innerHTML="Нужны рост (в карточке пациента) и креатинин.";return}
+    if(h==null||cr==null||cr<=0){o.className="empty";o.innerHTML="Нужны рост и креатинин.";return}
     var g=pref.crU==="mg"?0.413*h/cr:36.5*h/cr,c;
     if(g>=90)c=["G1","нормальная или высокая","t-ok"];else if(g>=60)c=["G2","незначительно снижена","t-warn"];else if(g>=45)c=["G3a","умеренно снижена","t-bad"];else if(g>=30)c=["G3b","существенно снижена","t-bad"];else if(g>=15)c=["G4","резко снижена","t-sev"];else c=["G5","почечная недостаточность","t-sev"];
     var note="";if(a&&a.years<2)note="<p class='mini' style='margin-top:6px'>Ребёнку меньше 2 лет: СКФ в норме ниже, категории G не применяют.</p>";else if(a&&a.years<1)note="";
@@ -885,25 +877,28 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
 
   /* ---------- общее ---------- */
   function renderAge(){
-    var a=ageInfo(),o=$("ageOut");
-    var ga=num("ga");$("corrWrap").hidden=!(ga&&ga<37&&a&&a.days<731);
-    if(!a){o.innerHTML=P.sex?"Укажите дату рождения.":"Укажите пол и дату рождения.";return}
+    var a=ageInfo(),o=$(CTX+"-age");if(!o)return;
+    var ga=num("ga"),cw=$(CTX+"-corrWrap");if(cw)cw.hidden=!(ga&&ga<37&&a&&a.days<731);
+    if(!a){o.innerHTML="";return}
     var t="Возраст: <b>"+ageText(a.days)+"</b> <span class='mini'>("+a.days+" дн.)</span>";
-    if(a.corr)t+="<br>Скорректированный: <b>"+ageText(Math.max(0,a.days-a.corr))+"</b> <span class='mini'>(родился на "+ga+" нед)</span>"+(a.days>=731?" <span class='mini'>— после 2 лет не учитывается</span>":"");
-    var w=num("wt"),h=num("ht");if(w&&h)t+="<br>ИМТ: <b>"+f1(w/Math.pow(h/100,2),1)+"</b> кг/м² · ППТ (Мостеллер): <b>"+f1(Math.sqrt(w*h/3600),2)+"</b> м²";
+    if(a.corr&&cw)t+="<br>Скорректированный: <b>"+ageText(Math.max(0,a.days-a.corr))+"</b> <span class='mini'>(родился на "+ga+" нед)</span>"+(a.days>=731?" <span class='mini'>— после 2 лет не учитывается</span>":"");
+    var w=num("wt"),h=num("ht");if(CTX==="grow"&&w&&h)t+="<br>ИМТ: <b>"+f1(w/Math.pow(h/100,2),1)+"</b> кг/м² · ППТ (Мостеллер): <b>"+f1(Math.sqrt(w*h/3600),2)+"</b> м²";
     o.innerHTML=t;
   }
   var LST=[];
-  function all(){renderAge();ptSummary();var G=growth();tiles(G);renderGrowth(G);renderBen(G);renderBP();renderGFR();renderFluid();renderFeed();scores();LST.forEach(function(f){f()})}
-  var TITLES={home:"Калькуляторы педиатра",pt:"Пациент",doses:"Дозы препаратов",grow:"Развитие и ИМТ",bp:"Артериальное давление",gfr:"СКФ по Шварцу",fluid:"Жидкость и регидратация",feed:"Питание до года",scores:"Шкалы",eln:"ЭЛН по уходу",mse:"МСЭ: план обследования",about:"Источники"};
-  var cur="home",prev="home";
+  function all(){
+    ["doses","grow","bp","gfr","fluid","feed","mse"].forEach(function(c){inCtx(c,renderAge)});
+    var G=inCtx("grow",growth);inCtx("grow",function(){renderGrowth(G);renderBen(G)});
+    inCtx("bp",renderBP);inCtx("gfr",renderGFR);inCtx("fluid",renderFluid);inCtx("feed",renderFeed);
+    tiles(G);scores();LST.forEach(function(f){f()})}
+  var TITLES={home:"Калькуляторы педиатра",doses:"Дозы препаратов",grow:"Развитие и ИМТ",bp:"Артериальное давление",gfr:"СКФ по Шварцу",fluid:"Жидкость и регидратация",feed:"Питание до года",scores:"Шкалы",eln:"ЭЛН по уходу",mse:"МСЭ: план обследования",about:"Источники"};
+  var cur="home";
   function route(){
     var h=(location.hash||"#home").slice(1),scr=h.split("/")[0];if(!TITLES[scr])scr="home";
-    if(scr!==cur){window.scrollTo(0,0);if(scr==="pt")prev=cur}
+    if(scr!==cur)window.scrollTo(0,0);
     cur=scr;
     [].forEach.call(document.querySelectorAll(".screen"),function(x){x.hidden=x.id!==scr});
     $("barTitle").textContent=TITLES[scr];$("back").hidden=scr==="home";$("back").setAttribute("href",h.indexOf("/")>0?"#"+scr:"#home");
-    $("ptChip").hidden=scr==="pt"||scr==="about"||scr==="eln";
     LST.forEach(function(f){f()});
   }
   window.addEventListener("hashchange",route);
@@ -922,18 +917,14 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     });
     $("p84none").hidden=any;
   });
-  function ptSummary(){
-    var a=ageInfo(),w=num("wt"),h=num("ht"),p=[];
-    if(P.sex)p.push(P.sex===1?"М":"Д");if(a)p.push(ageText(a.days));if(w)p.push(f1(w,w<10?2:1).replace(/,?0+$/,"")+" кг");if(h)p.push(f1(h,1).replace(/,0$/,"")+" см");
-    var el=$("ptChip");$("ptSum").textContent=p.length?p.join(" · "):"Пациент не указан — заполнить";el.classList.toggle("empty",!p.length);
-  }
   function tile(id,t,v){var e=$("tile-"+id);if(!e)return;e.textContent=t;e.classList.toggle("v",!!v)}
   function tiles(G){
     tile("grow",G&&G.bmi!=null?"ИМТ "+f1(G.bmi,1)+(G.z.waz!=null?" · вес z "+f1(G.z.waz,1):""):"z-score ВОЗ, БЭН, ожирение",G&&G.bmi!=null);
-    var w=num("wt");if(w){var r=hs(w);tile("fluid","поддерживающий "+f1(r[0],0)+" мл/сут",true)}else tile("fluid","Холлидей–Сегар, CDS, ОРС");
-    var h=num("ht"),cr=num("cr");if(h&&cr){tile("gfr","СКФ "+f1(pref.crU==="mg"?0.413*h/cr:36.5*h/cr,0)+" мл/мин/1,73 м²",true)}else tile("gfr","формула Шварца");
+    var w=inCtx("fluid",function(){return num("wt")});if(w){var r=hs(w);tile("fluid","поддерживающий "+f1(r[0],0)+" мл/сут",true)}else tile("fluid","Холлидей–Сегар, CDS, ОРС");
+    var h=inCtx("gfr",function(){return num("ht")}),cr=num("cr");if(h&&cr){tile("gfr","СКФ "+f1(pref.crU==="mg"?0.413*h/cr:36.5*h/cr,0)+" мл/мин/1,73 м²",true)}else tile("gfr","формула Шварца");
   }
-  window.VCALC={$:$,f1:f1,num:num,ageInfo:ageInfo,pl:pl,pref:pref,onChange:function(f){LST.push(f)}};
+  window.VCALC={$:$,f1:f1,num:num,ageInfo:ageInfo,pl:pl,pref:pref,onChange:function(f){LST.push(f)},
+    at:function(c){return {num:function(id){return inCtx(c,function(){return num(id)})},ageInfo:function(){return inCtx(c,ageInfo)}}}};
 
   function segInit(id,key,cb){
     var el=$(id);
@@ -942,22 +933,21 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;set(b.dataset.v);cb(b.dataset.v)});
     return set;
   }
-  var setSex=segInit("sex",null,function(v){P.sex=+v;all()});
+  var setSex={};[].forEach.call(document.querySelectorAll(".psex"),function(el){var c=el.id.split("-")[0];setSex[c]=segInit(el.id,null,function(v){SEX[c]=+v;all()})});
   segInit("bpStd","bpStd",function(v){pref.bpStd=v;savePref();renderBP()});
   segInit("crU","crU",function(v){pref.crU=v;savePref();renderGFR()});
   segInit("flTab",null,function(v){$("flHs").hidden=v!=="hs";$("flCds").hidden=v!=="cds";$("flOrs").hidden=v!=="ors"});
   segInit("scTab",null,function(v){$("scMci").hidden=v!=="mci";$("scWst").hidden=v!=="wst"});
   buildQ($("cds"),CDS);buildQ($("mci"),MCI);buildQ($("wst"),WST);
-  $("dov").value=iso(new Date());
-  ["dob","dov","wt","ht","hc","muac","ga","sbp","dbp","cr","kcal","nfeed"].forEach(function(id){$(id).addEventListener("input",all);$(id).addEventListener("change",all)});
-  $("useCorr").addEventListener("change",all);
-  $("reset").addEventListener("click",function(){
-    ["dob","wt","ht","hc","muac","ga","sbp","dbp","cr"].forEach(function(id){$(id).value=""});
-    $("dov").value=iso(new Date());$("useCorr").checked=true;P.sex=null;setSex("");
-    document.querySelectorAll("#cds button,#mci button,#wst button").forEach(function(b){b.setAttribute("aria-pressed","false")});
-    all();location.hash="#pt";
-  });
-  $("ptDone").addEventListener("click",function(){location.hash="#"+(prev&&prev!=="pt"?prev:"home")});
+  [].forEach.call(document.querySelectorAll(".pdov"),function(e){e.value=iso(new Date())});
+  [].forEach.call(document.querySelectorAll(".pblock input"),function(e){e.addEventListener("input",all);e.addEventListener("change",all)});
+  ["sbp","dbp","cr","kcal","nfeed"].forEach(function(id){$(id).addEventListener("input",all);$(id).addEventListener("change",all)});
+  function clearPt(c){
+    [].forEach.call(document.querySelectorAll("#"+c+"-pt input"),function(e){if(e.type==="checkbox")e.checked=true;else e.value=e.classList.contains("pdov")?iso(new Date()):""});
+    SEX[c]=null;if(setSex[c])setSex[c]("");
+  }
+  window.VCALC.clearPt=function(c){clearPt(c);all()};
+  [].forEach.call(document.querySelectorAll(".pclr"),function(b){b.addEventListener("click",function(){clearPt(b.dataset.ctx);all()})});
   all();route();
 })();
 </script>
@@ -1051,7 +1041,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   function dtxt(d){return d==null?"":d===0?"бессрочно":d%365===0?d/365+" "+C.pl(d/365,"год","года","лет"):d+" "+C.pl(d,"день","дня","дней")}
   function dfmt(t){var x=new Date(t);return ("0"+x.getDate()).slice(-2)+"."+("0"+(x.getMonth()+1)).slice(-2)+"."+x.getFullYear()}
   function notBefore(d){if(!S.date||!d)return "";var t=new Date(S.date+"T00:00:00").getTime();if(isNaN(t))return "";return dfmt(t-d*864e5)}
-  function ageM(){var a=C.ageInfo();return a?a.months:null}
+  function ageM(){var a=C.at("mse").ageInfo();return a?a.months:null}
   function items(){return extra(plan(S.diags,S.rep),S.att,ageM())}
   function chosen(e){return e.main||!!S.on[e.key]}
 
@@ -1084,7 +1074,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
         return "<li class='"+(e.main?"mmain":"madd")+"'>"+(e.main?"<span class='mtag'>основное</span>":"<label class='mchk'><input type='checkbox' data-k='"+esc(e.key)+"'"+(S.on[e.key]?" checked":"")+"><span>дополнительно</span></label>")+"<div>"+itemHtml(e,false)+"</div></li>"}).join("")+"</ul></div>";
     });
     if(S.att===null)h="<p class='mnote t-warn'>Укажите, посещает ли ребёнок сад или школу: нужна характеристика или консультация психиатра.</p>"+h;
-    else if(S.att===false&&ageM()==null)h="<p class='mnote t-warn'>Укажите дату рождения в строке пациента: консультация психиатра нужна с 1 года 6 месяцев.</p>"+h;
+    else if(S.att===false&&ageM()==null)h="<p class='mnote t-warn'>Укажите дату рождения ребёнка: консультация психиатра нужна с 1 года 6 месяцев.</p>"+h;
     o.innerHTML=h;
     $("mseSheetBox").hidden=false;
     $("mseSheet").innerHTML=sheet(all.filter(chosen));
@@ -1137,7 +1127,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
       setTimeout(function(){if(armed&&Date.now()-armed>=3900){armed=0;[].forEach.call(document.querySelectorAll(".mreset"),function(x){x.textContent="Новый пациент"})}},4000);return}
     armed=0;[].forEach.call(document.querySelectorAll(".mreset"),function(x){x.textContent="Новый пациент"});
     S={diags:[],rep:false,att:null,date:"",on:{},built:false,bAge:null};
-    $("mseQ").value="";$("mseRes").innerHTML="";$("mseDate").value="";$("mseStale").hidden=true;
+    $("mseQ").value="";$("mseRes").innerHTML="";$("mseDate").value="";$("mse-pt").hidden=true;C.clearPt("mse");$("mseStale").hidden=true;
     [].forEach.call(document.querySelectorAll("#mse button[data-mk]"),function(x){x.setAttribute("aria-pressed",String(x.dataset.mk==="rep"&&x.dataset.v==="0"))});
     renderDiags();renderPlan();$("mse").scrollIntoView({block:"start"});
   }
@@ -1148,7 +1138,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     if(!S.diags.some(function(d){return d.n===x.n&&d.code===x.code}))S.diags.push(x);$("mseQ").value="";$("mseRes").innerHTML="";render()});
   $("mseDiags").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;S.diags.splice(+b.dataset.del,1);render()});
   $("mse").addEventListener("click",function(e){var b=e.target.closest("button[data-mk]");if(!b)return;var k=b.dataset.mk,v=b.dataset.v;
-    if(k==="rep")S.rep=v==="1";if(k==="att")S.att=v==="1";
+    if(k==="rep")S.rep=v==="1";if(k==="att"){S.att=v==="1";$("mse-pt").hidden=S.att}
     [].forEach.call(document.querySelectorAll("#mse button[data-mk='"+k+"']"),function(x){x.setAttribute("aria-pressed",String(x===b))});render()});
   $("msePlan").addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.k!=null){S.on[t.dataset.k]=t.checked;renderPlan()}});
   $("mseDate").addEventListener("input",function(){S.date=this.value;changed()});
@@ -1170,7 +1160,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
 (function(){
   "use strict";
   var C=window.VCALC,$=C.$,f1=C.f1;
-  var pref=C.pref;
+  var pref=C.pref,PT=C.at("doses");
 
   /* ---------- справочник ---------- */
   // mg — мг действующего вещества в 1 единице (1 мл / 1 табл / 1 капля / 1 ампула)
@@ -1301,7 +1291,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     if(h[0]!=="doses")return;
     var id=h[1]&&dget(h[1])?h[1]:null;
     if(id!==S.drug){S.drug=id;window.scrollTo(0,0)}
-    listEl.hidden=!!id;box.hidden=!id;
+    listEl.hidden=!!id;box.hidden=!id;$("doses-pt").hidden=!id;var dd=id&&dget(id);$("doses-gaWrap").hidden=!(dd&&(dd.kind==="iron"||dd.kind==="vitd"));
     if(id)render();else renderList();
   }
   function render(){
@@ -1341,13 +1331,13 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   }
   function renderBody(){
     var d=dget(S.drug),o=$("dBody");if(!o||!d)return;
-    var w=C.num("wt"),a=C.ageInfo(),mo=a?a.months:null,W=[];
+    var w=PT.num("wt"),a=PT.ageInfo(),mo=a?a.months:null,W=[];
     if(d.kind==="iron"){o.innerHTML=iron(w,a,mo,d);return}
     if(d.kind==="vitd"){o.innerHTML=vitd(a,mo);return}
     if(d.minAgeM&&mo!=null&&mo<d.minAgeM)W.push(warn("не назначается младше "+(d.minAgeM<12||d.minAgeM===18?d.minAgeM+" мес":d.minAgeM/12+" лет"),"t-sev"));
     if(d.minW&&w!=null&&w<d.minW)W.push(warn("противопоказан при массе меньше "+d.minW+" кг","t-sev"));
     if(d.kind==="fixed"){o.innerHTML=card("<b>"+f1(d.dose,1).replace(/,0$/,"")+" "+d.unitD+"</b>",null,formPick(d,d.dose),W,d,d.dose);return}
-    if(w==null){o.innerHTML="<p class='empty'>Укажите вес — нажмите на строку пациента вверху.</p>"+foot(d);return}
+    if(w==null){o.innerHTML="<p class='empty'>Укажите вес ребёнка выше.</p>"+foot(d);return}
     if(d.kind==="single"){
       var single=d.mgkg*w,maxD=Math.min(d.maxDayKg*w,d.maxDay);
       if(single>d.maxSingle){single=d.maxSingle;W.push(warn("ограничено максимальной разовой дозой "+d.maxSingle+" мг"))}
@@ -1382,7 +1372,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   function iron(w,a,mo,d){
     var mode=S.feMode||"treat",W=[],ft={note:null,src:FE_SRC+FE_I[d.prod]};
     if(!a||w==null)return "<p class='empty'>Нужны дата рождения и вес.</p>"+foot(ft);
-    var y=a.years,lo=null,target,ttxt,pre=C.num("ga");pre=pre&&pre<37;
+    var y=a.years,lo=null,target,ttxt,pre=PT.num("ga");pre=pre&&pre<37;
     if(mode==="treat"){if(y<3){target=3*w;ttxt="3 мг/кг/сут до 3 лет"}else{lo=45;target=60;ttxt=y>=12?"45–60 мг/сут; подросткам не больше 120":"45–60 мг/сут старше 3 лет"}}
     else{target=(pre?2:1)*w;ttxt=pre?"2 мг/кг/сут — недоношенным с 1 мес":"1 мг/кг/сут — доношенным с 4 мес до прикорма"}
     var kr="по КР: "+(lo?lo+"–"+target+" мг":mg(target))+" железа в сутки ("+ttxt+")",main,sub=kr;
@@ -1411,7 +1401,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   function vitd(a,mo){
     var mode=S.vdMode||"prev",ft={src:VD_SRC};
     if(!a)return "<p class='empty'>Нужна дата рождения.</p>"+foot(ft);
-    var y=a.years,ul=mo<6?1000:mo<12?1400:y<11?2000:4000,pre=C.num("ga");pre=pre&&pre<37;
+    var y=a.years,ul=mo<6?1000:mo<12?1400:y<11?2000:4000,pre=PT.num("ga");pre=pre&&pre<37;
     var ulT="допустимый максимум без контроля для возраста — "+ul+" МЕ/сут";
     if(mode==="prev"){
       var dose,txt;

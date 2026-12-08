@@ -240,7 +240,7 @@ footer li{margin:4px 0}
 .mchk{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.6rem;color:var(--muted);text-transform:uppercase;font-family:var(--f-mono);cursor:pointer}
 .mchk input{width:24px;height:24px;accent-color:var(--brand)}
 .madd>div{color:var(--muted)}.madd:has(input:checked)>div{color:var(--ink)}
-.mnote{border-radius:12px;padding:10px 12px;font-size:.9rem}
+.mnote{border-radius:12px;padding:10px 12px;font-size:.9rem}#mseStale{margin-top:12px}
 .mbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.mbtns .btn{min-height:44px}
 #mseSheet{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem}
 #mseSheet h2{font-size:1.15rem}#mseSheet h3{font-size:1rem;margin:14px 0 6px}#mseSheet h4{font-size:.9rem;margin:10px 0 4px;color:var(--muted)}
@@ -571,10 +571,12 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
       <div class="mrow"><span class="lab">Направление</span><div class="seg" role="group"><button type="button" data-mk="rep" data-v="0" aria-pressed="true">первичное</button><button type="button" data-mk="rep" data-v="1" aria-pressed="false">повторное</button></div></div>
       <div class="mrow"><span class="lab">Посещает сад или школу</span><div class="seg" role="group"><button type="button" data-mk="att" data-v="1" aria-pressed="false">да</button><button type="button" data-mk="att" data-v="0" aria-pressed="false">нет</button></div></div>
       <div class="f"><label for="mseDate">Плановая дата подачи на МСЭ <small>(необязательно)</small></label><input id="mseDate" type="date"></div>
+      <div class="mbtns"><button type="button" class="btn pri" id="mseBuild">Составить план</button><button type="button" class="btn mreset">Новый пациент</button></div>
     </div>
+    <p id="mseStale" class="mnote t-warn" hidden>Данные изменены — нажмите «Составить план», чтобы обновить план и лист.</p>
     <div id="msePlan"></div>
     <div id="mseSheetBox" class="card" hidden>
-      <div class="mbtns"><button type="button" class="btn pri" id="msePrint">Печать или PDF</button><button type="button" class="btn" id="mseCopy">Скопировать текст</button></div>
+      <div class="mbtns"><button type="button" class="btn pri" id="msePrint">Печать или PDF</button><button type="button" class="btn" id="mseCopy">Скопировать текст</button><button type="button" class="btn mreset">Новый пациент</button></div>
       <p class="mini">Лист для родителей: в него попадают основные обследования и отмеченные дополнительные.</p>
       <div id="mseSheet"></div>
     </div>
@@ -626,7 +628,7 @@ body.pmse #mseSheetBox{box-shadow:none;border:0;padding:0}body.pmse #mseSheet{bo
   </section>
 
 <footer>
-  <div class="wrap"><p>Калькуляторы педиатра · врач-педиатр Корчагина Ю.А. · версия от 07.12.2026</p></div>
+  <div class="wrap"><p>Калькуляторы педиатра · врач-педиатр Корчагина Ю.А. · версия от 08.12.2026</p></div>
 </footer>
 
 <script>
@@ -1043,7 +1045,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
 
   /* ---------- экран ---------- */
   var C=window.VCALC,$=C.$;
-  var S={diags:[],rep:false,att:null,date:"",on:{}};
+  var S={diags:[],rep:false,att:null,date:"",on:{},built:false,bAge:null};
   var CAT=[["spec","Приёмы специалистов и психолога"],["lab","Анализы"],["instr","Инструментальные и другие исследования"],["doc","Документы по решению врача"]];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function dtxt(d){return d==null?"":d===0?"бессрочно":d%365===0?d/365+" "+C.pl(d/365,"год","года","лет"):d+" "+C.pl(d,"день","дня","дней")}
@@ -1073,7 +1075,7 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
   }
   function renderPlan(){
     var all=items(),o=$("msePlan");
-    if(!S.diags.length){o.innerHTML="<p class='empty'>Добавьте диагноз — появится план обследования.</p>";$("mseSheetBox").hidden=true;return}
+    if(!S.built){o.innerHTML="<p class='empty'>Введите диагнозы и нажмите «Составить план».</p>";$("mseSheetBox").hidden=true;return}
     var h="";
     CAT.forEach(function(c){
       var L=all.filter(function(e){return e.cat===c[0]});if(!L.length)return;
@@ -1121,7 +1123,24 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     });
     return out.join("\n").trim();
   }
-  function render(){renderDiags();renderPlan()}
+  /* план строится по кнопке; после изменений ввода — пометка, а не пересчёт */
+  function ageKey(){var m=ageM();return m==null?"?":m>=18?"18+":"<18"}
+  function changed(){if(S.built)$("mseStale").hidden=false}
+  function render(){renderDiags();if(S.built)changed();else renderPlan()}
+  function build(){
+    if(!S.diags.length){$("msePlan").innerHTML="<p class='mnote t-warn'>Добавьте хотя бы один диагноз.</p>";$("mseSheetBox").hidden=true;return}
+    S.built=true;S.bAge=ageKey();$("mseStale").hidden=true;renderPlan();$("msePlan").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  var armed=0;
+  function reset(b){
+    if(!(armed&&Date.now()-armed<4000)){armed=Date.now();[].forEach.call(document.querySelectorAll(".mreset"),function(x){x.textContent="Нажмите ещё раз, чтобы очистить"});
+      setTimeout(function(){if(armed&&Date.now()-armed>=3900){armed=0;[].forEach.call(document.querySelectorAll(".mreset"),function(x){x.textContent="Новый пациент"})}},4000);return}
+    armed=0;[].forEach.call(document.querySelectorAll(".mreset"),function(x){x.textContent="Новый пациент"});
+    S={diags:[],rep:false,att:null,date:"",on:{},built:false,bAge:null};
+    $("mseQ").value="";$("mseRes").innerHTML="";$("mseDate").value="";$("mseStale").hidden=true;
+    [].forEach.call(document.querySelectorAll("#mse button[data-mk]"),function(x){x.setAttribute("aria-pressed",String(x.dataset.mk==="rep"&&x.dataset.v==="0"))});
+    renderDiags();renderPlan();$("mse").scrollIntoView({block:"start"});
+  }
 
   $("mseQ").addEventListener("input",renderFind);
   $("mseQ").addEventListener("keydown",function(e){if(e.key==="Enter"){var b=$("mseRes").querySelector(".mres");if(b)b.click()}});
@@ -1132,15 +1151,17 @@ window.VD={"who":{"wfa":{"1":[[0,0.3487,3.3464,0.14602],[1,0.3127,3.3174,0.14693
     if(k==="rep")S.rep=v==="1";if(k==="att")S.att=v==="1";
     [].forEach.call(document.querySelectorAll("#mse button[data-mk='"+k+"']"),function(x){x.setAttribute("aria-pressed",String(x===b))});render()});
   $("msePlan").addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.k!=null){S.on[t.dataset.k]=t.checked;renderPlan()}});
-  $("mseDate").addEventListener("input",function(){S.date=this.value;renderPlan()});
+  $("mseDate").addEventListener("input",function(){S.date=this.value;changed()});
+  $("mseBuild").addEventListener("click",build);
+  [].forEach.call(document.querySelectorAll(".mreset"),function(b){b.addEventListener("click",function(){reset(b)})});
   $("msePrint").addEventListener("click",function(){document.body.classList.add("pmse");window.print();setTimeout(function(){document.body.classList.remove("pmse")},500)});
   window.addEventListener("afterprint",function(){document.body.classList.remove("pmse")});
   $("mseCopy").addEventListener("click",function(){var t=plain(),b=this;
     function ok(){b.textContent="Скопировано ✓";setTimeout(function(){b.textContent="Скопировать текст"},2000)}
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){fb()});else fb();
     function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}a.remove()}});
-  C.onChange(function(){if(!$("mse").hidden)renderPlan()});
-  render();
+  C.onChange(function(){if(S.built&&ageKey()!==S.bAge)changed()});
+  renderDiags();renderPlan();
 })(window.MSE_DATA);
 
 </script>

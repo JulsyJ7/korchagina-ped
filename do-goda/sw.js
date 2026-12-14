@@ -1,5 +1,5 @@
 /* Версия зависит от HTML, манифеста и иконок. */
-const VERSION = "do-goda-08726cb534";
+const VERSION = "do-goda-e8d93b5154";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
 
 self.addEventListener("install", (e) => {
